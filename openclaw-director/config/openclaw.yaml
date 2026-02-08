@@ -1,0 +1,13 @@
+name: yandex-director
+entrypoint: dist/index.js
+runtime: node
+env:
+  CONFIG_PATH: ./config/sample.config.json
+  RULES_PATH: ./config/sample.rules.json
+  TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+  TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+  YANDEX_TOKEN_1: ${YANDEX_TOKEN_1}
+  YANDEX_TOKEN_2: ${YANDEX_TOKEN_2}
+commands:
+  build: npm install && npm run build
+  run: node dist/index.js

@@ -1,0 +1,44 @@
+{
+  "rules": [
+    {
+      "id": "pause-low-ctr",
+      "enabled": true,
+      "description": "Pause campaigns with low CTR after enough impressions.",
+      "conditions": [
+        {"metric": "impressions", "operator": ">=", "value": 1000},
+        {"metric": "ctr", "operator": "<", "value": 0.5}
+      ],
+      "action": {"type": "pause_campaign"}
+    },
+    {
+      "id": "resume-high-ctr",
+      "enabled": true,
+      "description": "Resume campaigns with good CTR and conversions.",
+      "conditions": [
+        {"metric": "ctr", "operator": ">=", "value": 1.5},
+        {"metric": "conversions", "operator": ">=", "value": 5}
+      ],
+      "action": {"type": "resume_campaign"}
+    },
+    {
+      "id": "raise-bid-healthy",
+      "enabled": true,
+      "description": "Increase bids for campaigns converting well below target CPC.",
+      "conditions": [
+        {"metric": "conversions", "operator": ">=", "value": 10},
+        {"metric": "avgCpc", "operator": "<", "value": 50}
+      ],
+      "action": {"type": "set_bid", "value": 60}
+    },
+    {
+      "id": "lower-bid-costly",
+      "enabled": true,
+      "description": "Lower bids for campaigns with high CPC and low conversions.",
+      "conditions": [
+        {"metric": "avgCpc", "operator": ">", "value": 120},
+        {"metric": "conversions", "operator": "<", "value": 2}
+      ],
+      "action": {"type": "set_bid", "value": 90}
+    }
+  ]
+}
