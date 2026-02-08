@@ -1,0 +1,32 @@
+{
+  "dryRun": true,
+  "maxActionsPerRun": 25,
+  "logFile": "./logs/director.jsonl",
+  "dateRange": {
+    "from": "2025-01-01",
+    "to": "2025-01-31"
+  },
+  "telegram": {
+    "botToken": "${TELEGRAM_BOT_TOKEN}",
+    "chatId": "${TELEGRAM_CHAT_ID}"
+  },
+  "yandex": {
+    "apiBaseUrl": "https://api.direct.yandex.com/json/v5",
+    "statsEndpoint": "https://api.direct.yandex.com/json/v5/reports",
+    "rateLimitPerSecond": 5
+  },
+  "accounts": [
+    {
+      "name": "brand-1",
+      "login": "agency_login_1",
+      "accessToken": "${YANDEX_TOKEN_1}",
+      "allowlistCampaignIds": ["123", "456"]
+    },
+    {
+      "name": "brand-2",
+      "login": "agency_login_2",
+      "accessToken": "${YANDEX_TOKEN_2}",
+      "allowlistCampaignIds": ["789"]
+    }
+  ]
+}
